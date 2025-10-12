@@ -60,12 +60,31 @@ app.use((req, res, next) => {
   // Other ports are firewalled. Default to 5000 if not specified.
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
-  const port = parseInt(process.env.PORT || '5000', 10);
-  server.listen({
-    port,
-    host: "0.0.0.0",
-    reusePort: true,
-  }, () => {
-    log(`serving on port ${port}`);
-  });
+  let port = parseInt(process.env.PORT || '5000', 10);
+  const maxAttempts = 10;
+  let attempts = 0;
+
+  const tryListen = () => {
+    attempts += 1;
+    const onError = (err: any) => {
+      // only handle address-in-use or access errors by retrying a new port
+      if ((err?.code === 'EADDRINUSE' || err?.code === 'EACCES') && attempts < maxAttempts) {
+        port += 1;
+        log(`port in use, retrying on ${port}`);
+        setTimeout(tryListen, 50);
+        return;
+      }
+      throw err;
+    };
+
+    // ensure we don't accumulate listeners across retries
+    server.removeAllListeners('error');
+    server.once('error', onError);
+    server.listen(port, "0.0.0.0", () => {
+      server.removeListener('error', onError);
+      log(`serving on port ${port}`);
+    });
+  };
+
+  tryListen();
 })();

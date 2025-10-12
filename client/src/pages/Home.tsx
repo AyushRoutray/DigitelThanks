@@ -10,6 +10,7 @@ import ProductCard from "@/components/ProductCard";
 import PromoBanner from "@/components/PromoBanner";
 import BottomNav from "@/components/BottomNav";
 import type { Account, ServiceStatus, Product, CashbackOffer } from "@shared/schema";
+import { useMemo } from "react";
 
 export default function Home() {
   const [, setLocation] = useLocation();
@@ -34,6 +35,13 @@ export default function Home() {
   const financeProducts = products?.filter(p => p.category === 'finance') || [];
   const isLoading = accountLoading || statusLoading || productsLoading;
   const hasError = accountError || statusError || productsError;
+
+  // Show raw account balance only on Home
+  const accountBalance = useMemo(() => {
+    const raw = typeof account?.balance === 'string' ? account.balance : String(account?.balance ?? '0');
+    const parsed = parseFloat(raw.replace(/[^0-9.\-]/g, ''));
+    return Number.isFinite(parsed) ? parsed : 0;
+  }, [account?.balance]);
   return (
     <div className="min-h-screen bg-background pb-20">
       {/* Top Header */}
@@ -106,15 +114,15 @@ export default function Home() {
 
         {/* Wi-Fi Promo */}
         <Card className="p-4 bg-gradient-to-br from-purple-50 to-pink-50" data-testid="wifi-promo">
-          <div className="flex items-center justify-between">
-            <div>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div className="flex-1">
               <p className="text-sm font-semibold text-foreground mb-1">Buy new Wi-Fi</p>
               <p className="text-xs text-muted-foreground mb-3">Get ₹1200 off</p>
-              <Button className="bg-primary text-primary-foreground font-semibold" data-testid="button-order-wifi">
+              <Button className="w-full sm:w-auto bg-primary text-primary-foreground font-semibold" data-testid="button-order-wifi">
                 ORDER NOW
               </Button>
             </div>
-            <div className="text-5xl">📶</div>
+            <div className="text-5xl self-center sm:self-auto">📶</div>
           </div>
         </Card>
 

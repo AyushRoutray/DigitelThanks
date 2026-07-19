@@ -10,12 +10,12 @@ interface ServiceCardProps {
 export default function ServiceCard({ icon: Icon, title, onClick }: ServiceCardProps) {
   return (
     <Card
-      className="flex flex-col items-center justify-center p-4 min-h-[100px] hover-elevate active-elevate-2 cursor-pointer"
+      className="soft-card flex min-h-[110px] flex-col items-center justify-center p-4 text-center"
       onClick={onClick}
       data-testid={`service-${title.toLowerCase().replace(/\s+/g, "-")}`}
     >
-      <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-2">
-        <Icon className="w-6 h-6 text-foreground" />
+      <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f6f2ff] to-[#efe6ff] text-[#5b1fef]">
+        <Icon className="h-6 w-6" />
       </div>
       <span className="text-xs text-center text-foreground font-medium leading-tight">
         {title}

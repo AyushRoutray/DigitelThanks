@@ -1,8 +1,8 @@
-# Airtel Thanks App Clone
+# DigiTel Unitel App Clone
 
 ## Overview
 
-A mobile-first web application that replicates the Airtel Thanks mobile app experience. The app provides users with access to their Airtel Payments Bank account, payment services, product shopping, rewards management, and customer support. Built with React, TypeScript, Express.js, and designed with exact visual fidelity to the original Airtel Thanks app using shadcn/ui components and Tailwind CSS.
+A mobile-first web application that replicates the DigiTel Unitel mobile app experience. The app provides users with access to their DigiTel Payments Bank account, payment services, product shopping, rewards management, and customer support. Built with React, TypeScript, Express.js, and designed with exact visual fidelity to the original DigiTel Unitel app using shadcn/ui components and Tailwind CSS.
 
 ## User Preferences
 
@@ -20,7 +20,7 @@ Preferred communication style: Simple, everyday language.
 **UI Component System**
 - shadcn/ui component library ("new-york" style) with Radix UI primitives
 - Tailwind CSS for utility-first styling with custom design tokens
-- CSS variables for theming (light mode default with purple/red Airtel brand colors)
+- CSS variables for theming (light mode default with purple/red DigiTel brand colors)
 - Custom elevation system using hover-elevate and active-elevate-2 utility classes
 - Component aliases configured via tsconfig paths (@/components, @/lib, @/hooks)
 

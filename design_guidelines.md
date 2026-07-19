@@ -1,7 +1,7 @@
-# Airtel Thanks App Design Guidelines
+# DigiTel Unitel App Design Guidelines
 
 ## Design Approach
-**Reference-Based**: Clone of Airtel Thanks mobile app with exact visual fidelity to provided screenshots. Follow Airtel's established design language, color scheme, and component patterns.
+**Reference-Based**: Clone of DigiTel Unitel mobile app with exact visual fidelity to provided screenshots. Follow DigiTel's established design language, color scheme, and component patterns.
 
 ## Core Design Elements
 
@@ -9,7 +9,7 @@
 
 **Primary Colors (Light Mode - Default)**
 - Brand Purple: 250 85% 95% (backgrounds, cards)
-- Airtel Red: 0 85% 55% (primary CTAs, accents)
+- DigiTel Red: 0 85% 55% (primary CTAs, accents)
 - Deep Purple: 270 40% 25% (text, headers)
 - Pure White: 0 0% 100% (card backgrounds)
 

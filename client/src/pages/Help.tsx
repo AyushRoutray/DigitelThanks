@@ -15,7 +15,7 @@ export default function Help() {
               <HelpCircle className="w-8 h-8 text-foreground" />
             </div>
             <h2 className="text-lg font-semibold text-foreground">How can we help you?</h2>
-            <p className="text-sm text-muted-foreground">Get support for your Airtel services</p>
+            <p className="text-sm text-muted-foreground">Get support for your DigiTel services</p>
           </div>
         </Card>
 

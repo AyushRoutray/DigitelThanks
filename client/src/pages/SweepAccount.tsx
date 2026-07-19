@@ -47,7 +47,7 @@ export default function SweepAccount() {
     setExpenses((prev) => prev.filter((e) => e.id !== id));
   }
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="app-shell">
       <TopHeader title="sweep a/c facility" showBack />
 
       {/* Main Content */}
@@ -63,7 +63,7 @@ export default function SweepAccount() {
             </div>
           </Card>
         ) : (
-          <Card className="p-6 bg-gradient-to-br from-red-50 to-pink-50" data-testid="sweep-balance-card">
+          <Card className="hero-glow p-6 text-white" data-testid="sweep-balance-card">
             <div className="flex items-start gap-3">
               <div className="w-12 h-12 bg-primary rounded-md flex items-center justify-center flex-shrink-0">
                 <Wallet className="w-6 h-6 text-primary-foreground" />
@@ -124,7 +124,7 @@ export default function SweepAccount() {
             </div>
           </Card>
 
-          <Card className="p-4" data-testid="remaining-savings">
+          <Card className="soft-card p-4" data-testid="remaining-savings">
             <div className="flex items-center justify-between">
               <p className="text-sm text-muted-foreground">remaining savings after expenses</p>
               <p className={remaining < 0 ? "text-destructive font-semibold" : "text-foreground font-semibold"}>
@@ -169,10 +169,10 @@ export default function SweepAccount() {
       </main>
 
       {/* Fixed Bottom Button */}
-      <div className="fixed bottom-20 left-0 right-0 bg-background px-4 pb-4 pt-2">
-        <div className="max-w-md mx-auto">
+      <div className="fixed bottom-20 left-0 right-0 px-4 pb-4 pt-2">
+        <div className="mx-auto max-w-md">
           <Button 
-            className="w-full bg-foreground text-background hover:bg-foreground/90 font-semibold h-12"
+            className="h-12 w-full rounded-2xl bg-[#5b1fef] font-semibold text-white shadow-lg hover:bg-[#4a18ca]"
             data-testid="button-activate-sweep"
           >
             ACTIVATE SWEEP OUT A/C NOW

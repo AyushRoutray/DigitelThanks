@@ -81,7 +81,7 @@
   --font-mono: Menlo, Monaco, "Courier New", monospace;
   --radius: .5rem; /* 8px */
 
-  /* Airtel specific colors */
+  /* DigiTel specific colors */
   --success: 140 65% 45%;
   --success-foreground: 0 0% 100%;
   --warning: 25 90% 55%;
@@ -247,6 +247,27 @@
 
   body {
     @apply font-sans antialiased bg-background text-foreground;
+    background-image: radial-gradient(circle at top left, rgba(91, 31, 239, 0.10), transparent 36%), linear-gradient(180deg, #fcfbff 0%, #f5f3ff 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .app-shell {
+    @apply min-h-screen bg-transparent pb-24;
+  }
+
+  .soft-card {
+    @apply rounded-[24px] border border-white/70 bg-white/90 shadow-[0_12px_40px_rgba(93,31,239,0.08)] backdrop-blur;
+  }
+
+  .section-title {
+    @apply text-[11px] uppercase tracking-[0.24em] text-muted-foreground/80;
+  }
+
+  .hero-glow {
+    background-image: linear-gradient(135deg, #5b1fef 0%, #7a2df4 45%, #ff4d67 100%);
+    box-shadow: 0 18px 45px rgba(91, 31, 239, 0.24);
   }
 }
 

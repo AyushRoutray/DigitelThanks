@@ -24,7 +24,7 @@ export default function InfoCard({
 }: InfoCardProps) {
   return (
     <Card
-      className="p-4 hover-elevate active-elevate-2 cursor-pointer"
+      className="soft-card cursor-pointer p-4"
       onClick={onClick}
       data-testid={testId}
     >

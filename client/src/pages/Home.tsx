@@ -1,233 +1,161 @@
-import { Menu, QrCode } from "lucide-react";
-import { Wifi, Phone, CreditCard, Briefcase, Building2, PiggyBank, Receipt } from "lucide-react";
-import { useLocation } from "wouter";
-import { useQuery } from "@tanstack/react-query";
+import { Home as HomeIcon, Grid, Lock, Power, Plug, Camera, AlertCircle, Bell, Lightbulb, ShieldCheck, ArrowRight, Wifi, CalendarDays, PiggyBank, Banknote, Receipt, Award, Music, Smartphone } from "lucide-react";
+import TopHeader from "@/components/TopHeader";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import SearchBar from "@/components/SearchBar";
-import InfoCard from "@/components/InfoCard";
-import ProductCard from "@/components/ProductCard";
-import PromoBanner from "@/components/PromoBanner";
 import BottomNav from "@/components/BottomNav";
-import type { Account, ServiceStatus, Product, CashbackOffer } from "@shared/schema";
-import { useMemo } from "react";
+
+const devices = [
+  { id: 'contact-sensor-wifi', name: 'Contact Sensor', type: 'Wi-Fi', icon: AlertCircle },
+  { id: 'lock-wifi', name: 'Lock', type: 'Wi-Fi', icon: Lock },
+  { id: 'power-strip-wifi', name: 'Power Strip', type: 'Wi-Fi', icon: Plug },
+  { id: 'pet-feeder-wifi', name: 'Pet Feeder', type: 'Wi-Fi', icon: Power },
+  { id: 'body-fat-scale-wifi', name: 'Body Fat Scale', type: 'Wi-Fi', icon: ShieldCheck },
+  { id: 'robot-vacuum-wifi', name: 'Robot Vacuum', type: 'Wi-Fi', icon: Grid },
+  { id: 'alarm-wifi', name: 'Alarm', type: 'Wi-Fi', icon: Bell },
+  { id: 'smart-camera-wifi', name: 'Smart Camera', type: 'Wi-Fi', icon: Camera },
+  { id: 'socket-wifi', name: 'Socket', type: 'Wi-Fi', icon: Plug },
+  { id: 'emergency-button-wifi', name: 'Emergency Button', type: 'Wi-Fi', icon: AlertCircle },
+  { id: 'switch-wifi', name: 'Switch', type: 'Wi-Fi', icon: Power },
+  { id: 'light-source-wifi', name: 'Light Source', type: 'Wi-Fi', icon: Lightbulb },
+  { id: 'universal-remote-wifi', name: 'Universal Remote', type: 'Wi-Fi', icon: HomeIcon },
+  { id: 'smart-doorbell-wifi', name: 'Smart Doorbell', type: 'Wi-Fi', icon: Bell },
+  { id: 'oximeter-ble', name: 'Oximeter', type: 'BLE', icon: ShieldCheck },
+  { id: 'lock-ble', name: 'Lock', type: 'BLE', icon: Lock },
+  { id: 'window-cleaner-ble', name: 'Window Cleaner', type: 'BLE', icon: Grid },
+];
+
+const categories = [
+  { id: 'all', label: 'All', icon: HomeIcon },
+  { id: 'wifi', label: 'Wi-Fi', icon: Wifi },
+  { id: 'postpaid', label: 'Postpaid', icon: CalendarDays },
+  { id: 'loan', label: 'Instant Loan', icon: PiggyBank },
+  { id: 'bank', label: 'Bank', icon: Banknote },
+];
+
+const productOffers = [
+  { id: 'personal-loan', title: 'Personal Loan', badge: '₹9 Lac' },
+  { id: 'insta-emi', title: 'Insta EMI Card', badge: 'Free' },
+  { id: 'fixed-deposit', title: 'Fixed Deposit', badge: '8.5%' },
+  { id: 'credit-score', title: 'Credit Score', badge: 'Free' },
+  { id: 'wifi', title: 'Wi-Fi', badge: '₹100 Off' },
+  { id: 'postpaid', title: 'Postpaid', badge: 'Best' },
+];
+
+const manageActions = [
+  { id: 'recharge', label: 'Recharge', icon: Smartphone },
+  { id: 'pay-bills', label: 'Pay Bills', icon: Receipt },
+  { id: 'claim-otts', label: 'Claim OTTs & More', icon: Award },
+  { id: 'hellotunes', label: 'Set Hellotunes', icon: Music },
+  { id: 'upgrade-postpaid', label: 'Upgrade to Postpaid', icon: ArrowRight },
+  { id: 'upgrade-esim', label: 'Upgrade to ESIM', icon: Smartphone },
+  { id: 'top-up-data', label: 'Top up Data', icon: Wifi },
+  { id: 'more', label: 'More', icon: Grid },
+];
 
 export default function Home() {
-  const [, setLocation] = useLocation();
-
-  const { data: account, isLoading: accountLoading, isError: accountError, refetch: refetchAccount } = useQuery<Account>({
-    queryKey: ['/api/account'],
-  });
-
-  const { data: serviceStatus, isLoading: statusLoading, isError: statusError, refetch: refetchStatus } = useQuery<ServiceStatus>({
-    queryKey: ['/api/service-status'],
-  });
-
-  const { data: products, isLoading: productsLoading, isError: productsError, refetch: refetchProducts } = useQuery<Product[]>({
-    queryKey: ['/api/products'],
-  });
-
-  const { data: cashbackOffers } = useQuery<CashbackOffer[]>({
-    queryKey: ['/api/cashback-offers'],
-  });
-
-  const connectionProducts = products?.filter(p => p.category === 'connections') || [];
-  const financeProducts = products?.filter(p => p.category === 'finance') || [];
-  const isLoading = accountLoading || statusLoading || productsLoading;
-  const hasError = accountError || statusError || productsError;
-
-  // Show raw account balance only on Home
-  const accountBalance = useMemo(() => {
-    const raw = typeof account?.balance === 'string' ? account.balance : String(account?.balance ?? '0');
-    const parsed = parseFloat(raw.replace(/[^0-9.\-]/g, ''));
-    return Number.isFinite(parsed) ? parsed : 0;
-  }, [account?.balance]);
   return (
-    <div className="min-h-screen bg-background pb-20">
-      {/* Top Header */}
-      <header className="sticky top-0 left-0 right-0 bg-card border-b border-border z-40">
-        <div className="max-w-md mx-auto px-4 py-3">
-          <div className="flex items-center gap-3">
-            <button className="p-2 -ml-2 hover-elevate active-elevate-2 rounded-md" data-testid="button-menu">
-              <Menu className="w-5 h-5 text-foreground" />
-            </button>
-            <div className="flex-1">
-              <SearchBar placeholder='Search "Loan"' />
-            </div>
-            <button className="p-2 -mr-2 hover-elevate active-elevate-2 rounded-md bg-info" data-testid="button-qr">
-              <QrCode className="w-5 h-5 text-primary" />
-            </button>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-background pb-24">
+      <TopHeader title="Manage" showProfile />
 
-      {/* Main Content */}
-      <main className="max-w-md mx-auto px-4 py-4 space-y-4">
-        {/* Services Card */}
-        {isLoading ? (
-          <Card className="p-4 h-20 animate-pulse bg-muted" />
-        ) : statusError ? (
-          <Card className="p-4" data-testid="error-service-status">
-            <div className="text-center space-y-2">
-              <p className="text-sm text-destructive">Failed to load service status</p>
-              <Button size="sm" variant="outline" onClick={() => refetchStatus()}>Retry</Button>
-            </div>
-          </Card>
-        ) : (
-          <InfoCard
-            title={`${serviceStatus?.count || 0} services`}
-            subtitle={serviceStatus?.status || "no action due"}
-            action="View Details"
-            testId="service-status"
-          />
-        )}
-
-        {/* Bank Account Card */}
-        {isLoading ? (
-          <Card className="p-4 h-24 animate-pulse bg-muted" />
-        ) : accountError ? (
-          <Card className="p-4" data-testid="error-account">
-            <div className="text-center space-y-2">
-              <p className="text-sm text-destructive">Failed to load account</p>
-              <Button size="sm" variant="outline" onClick={() => refetchAccount()}>Retry</Button>
-            </div>
-          </Card>
-        ) : (
-          <Card className="p-4" data-testid="bank-account-card">
-            <div className="space-y-3">
-              <div>
-                <p className="text-xs text-muted-foreground uppercase tracking-wider mb-1">
-                  BANK ACCOUNT
+      <main className="mx-auto max-w-md px-4 py-4 space-y-4">
+        <div className="grid grid-cols-3 gap-3 sm:grid-cols-5">
+          {categories.map((category) => {
+            const Icon = category.icon;
+            return (
+              <Card key={category.id} className="rounded-[22px] p-3 text-center shadow-sm">
+                <div className="mx-auto mb-2 flex h-12 w-12 items-center justify-center rounded-3xl bg-slate-100 text-[#111827]">
+                  <Icon className="h-5 w-5" />
+                </div>
+                <p className="text-[10px] leading-none font-semibold uppercase tracking-[0.18em] text-muted-foreground whitespace-normal break-words">
+                  {category.label}
                 </p>
-                <p className="text-lg font-semibold text-foreground">₹{account?.balance || '0.00'}</p>
-              </div>
-              <button 
-                className="text-primary text-sm font-medium hover:underline" 
-                onClick={() => setLocation('/payments-bank')}
-                data-testid="link-view-account"
-              >
-                View Account
-              </button>
-            </div>
-          </Card>
-        )}
+              </Card>
+            );
+          })}
+        </div>
 
-        {/* Wi-Fi Promo */}
-        <Card className="p-4 bg-gradient-to-br from-purple-50 to-pink-50" data-testid="wifi-promo">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div className="flex-1">
-              <p className="text-sm font-semibold text-foreground mb-1">Buy new Wi-Fi</p>
-              <p className="text-xs text-muted-foreground mb-3">Get ₹1200 off</p>
-              <Button className="w-full sm:w-auto bg-primary text-primary-foreground font-semibold" data-testid="button-order-wifi">
-                ORDER NOW
-              </Button>
+        <Card className="rounded-[28px] bg-white p-5 shadow-sm">
+          <div className="space-y-4">
+            <div>
+              <p className="text-lg font-semibold text-foreground">Going for a short trip abroad?</p>
+              <p className="mt-2 text-sm text-muted-foreground">Get a 5-day roaming pack at just ₹898</p>
             </div>
-            <div className="text-5xl self-center sm:self-auto">📶</div>
+            <Button className="w-full rounded-2xl bg-[#111827] text-white hover:bg-[#111111]">Buy Roaming Pack</Button>
           </div>
         </Card>
 
-        {/* Referral Banner */}
-        {cashbackOffers && cashbackOffers.length > 0 && (
-          <PromoBanner 
-            title={`Refer & Earn ₹${cashbackOffers[0]?.fromAmount}* Cashback!`}
-            bgColor="bg-gradient-to-r from-red-500 to-red-600"
-          />
-        )}
-
-        {/* Buy Airtel Products */}
-        <section>
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-lg font-semibold text-foreground">Buy Airtel products</h2>
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs uppercase tracking-[0.24em] text-muted-foreground">My Services</p>
+              <h2 className="text-lg font-semibold text-foreground">Quick access</h2>
+            </div>
+            <button className="text-sm font-semibold text-[#5b1fef]">View All</button>
           </div>
 
-          {/* New Connections */}
-          <div className="mb-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-medium text-muted-foreground">New connections</h3>
-              <button className="text-primary text-sm font-medium hover:underline" data-testid="link-view-all-connections">
-                View All
-              </button>
-            </div>
-            {isLoading ? (
-              <div className="grid grid-cols-4 gap-2">
-                {[...Array(4)].map((_, i) => (
-                  <Card key={i} className="p-4 h-24 animate-pulse bg-muted" />
-                ))}
-              </div>
-            ) : productsError ? (
-              <Card className="p-4" data-testid="error-products">
-                <div className="text-center space-y-2">
-                  <p className="text-xs text-destructive">Failed to load products</p>
-                  <Button size="sm" variant="outline" onClick={() => refetchProducts()}>Retry</Button>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <Card className="rounded-[28px] p-4 shadow-sm">
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#fef2f2] text-[#b91c1c]">
+                  <Smartphone className="h-5 w-5" />
                 </div>
-              </Card>
-            ) : (
-              <div className="grid grid-cols-4 gap-2">
-                {connectionProducts.slice(0, 4).map((product) => {
-                  const iconMap: Record<string, any> = {
-                    wifi: Wifi,
-                    phone: Phone,
-                    sim: Receipt,
-                    'credit-card': CreditCard,
-                  };
-                  const Icon = iconMap[product.icon] || CreditCard;
-                  return (
-                    <ProductCard 
-                      key={product.id}
-                      icon={Icon} 
-                      title={product.name} 
-                      badge={product.badge || undefined}
-                      badgeColor={(product.badgeColor as any) || undefined}
-                    />
-                  );
-                })}
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Prepaid</p>
+                  <p className="text-xs text-muted-foreground">2 GB daily data left • 5G unlimited data</p>
+                </div>
               </div>
-            )}
+            </Card>
+            <Card className="rounded-[28px] p-4 shadow-sm">
+              <div className="flex items-center gap-3">
+                <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#eef2ff] text-[#4338ca]">
+                  <PiggyBank className="h-5 w-5" />
+                </div>
+                <div>
+                  <p className="text-sm font-semibold text-foreground">Inactive Wallet</p>
+                  <p className="text-xs text-muted-foreground">Wallet blocked • Upgrade Now</p>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </section>
+
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-foreground">Buy DigiTel Products</h2>
+            <button className="text-sm font-semibold text-[#5b1fef]">View All</button>
           </div>
 
-          {/* Airtel Finance */}
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-medium text-muted-foreground">Airtel Finance</h3>
-              <button className="text-primary text-sm font-medium hover:underline" data-testid="link-view-all-finance">
-                View All
-              </button>
-            </div>
-            {isLoading ? (
-              <div className="grid grid-cols-4 gap-2">
-                {[...Array(4)].map((_, i) => (
-                  <Card key={i} className="p-4 h-24 animate-pulse bg-muted" />
-                ))}
-              </div>
-            ) : productsError ? (
-              <Card className="p-4" data-testid="error-finance-products">
-                <div className="text-center space-y-2">
-                  <p className="text-xs text-destructive">Failed to load products</p>
-                  <Button size="sm" variant="outline" onClick={() => refetchProducts()}>Retry</Button>
+          <div className="grid grid-cols-3 gap-3">
+            {productOffers.map((offer) => (
+              <Card key={offer.id} className="rounded-[28px] px-3 py-4 text-center shadow-sm">
+                <div className="mb-3 inline-flex rounded-full bg-slate-100 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+                  {offer.badge}
                 </div>
+                <p className="text-sm font-semibold text-foreground">{offer.title}</p>
               </Card>
-            ) : (
-              <div className="grid grid-cols-4 gap-2">
-                {financeProducts.slice(0, 4).map((product) => {
-                  const iconMap: Record<string, any> = {
-                    briefcase: Briefcase,
-                    'credit-card': CreditCard,
-                    'piggy-bank': PiggyBank,
-                    receipt: Receipt,
-                  };
-                  const Icon = iconMap[product.icon] || CreditCard;
-                  return (
-                    <ProductCard 
-                      key={product.id}
-                      icon={Icon} 
-                      title={product.name} 
-                      badge={product.badge || undefined}
-                      badgeColor={(product.badgeColor as any) || undefined}
-                    />
-                  );
-                })}
-              </div>
-            )}
+            ))}
+          </div>
+        </section>
+
+
+        <section className="space-y-3">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-foreground">Manage Services</h2>
+            <button className="text-sm font-semibold text-[#5b1fef]">More</button>
+          </div>
+
+          <div className="grid grid-cols-4 gap-3">
+            {manageActions.map((action) => {
+              const Icon = action.icon;
+              return (
+                <button key={action.id} className="flex flex-col items-center rounded-[22px] bg-white p-3 text-center shadow-sm transition hover:bg-slate-50">
+                  <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-[#111827]">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <span className="text-[11px] font-medium text-foreground">{action.label}</span>
+                </button>
+              );
+            })}
           </div>
         </section>
       </main>

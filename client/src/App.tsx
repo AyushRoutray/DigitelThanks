@@ -9,6 +9,7 @@ import SweepAccount from "@/pages/SweepAccount";
 import Pay from "@/pages/Pay";
 import Shop from "@/pages/Shop";
 import Help from "@/pages/Help";
+import Automation from "@/pages/Automation";
 import NotFound from "@/pages/not-found";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/pay" component={Pay} />
       <Route path="/shop" component={Shop} />
       <Route path="/help" component={Help} />
+      <Route path="/automation" component={Automation} />
       <Route component={NotFound} />
     </Switch>
   );

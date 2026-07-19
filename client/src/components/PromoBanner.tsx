@@ -11,7 +11,7 @@ interface PromoBannerProps {
 export default function PromoBanner({ title, icon, bgColor = "bg-gradient-to-r from-green-400 to-green-500", onClick }: PromoBannerProps) {
   return (
     <Card
-      className={`${bgColor} p-4 hover-elevate active-elevate-2 cursor-pointer overflow-hidden relative`}
+      className={`${bgColor} relative cursor-pointer overflow-hidden rounded-[24px] p-4 text-white`}
       onClick={onClick}
       data-testid="promo-banner"
     >

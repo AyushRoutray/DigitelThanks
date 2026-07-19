@@ -39,7 +39,7 @@ export default function PaymentsBank() {
   const isLoading = accountLoading || emiLoading || rewardsLoading || servicesLoading;
 
   return (
-    <div className="min-h-screen bg-background pb-20">
+    <div className="app-shell">
       <TopHeader 
         title="Payments Bank" 
         showBack 
@@ -50,7 +50,7 @@ export default function PaymentsBank() {
       <main className="max-w-md mx-auto px-4 py-4 space-y-4">
         {/* Account Balance */}
         {isLoading ? (
-          <Card className="p-6 h-40 animate-pulse bg-muted" />
+          <Card className="soft-card h-44 animate-pulse bg-muted" />
         ) : accountError ? (
           <Card className="p-6" data-testid="error-account">
             <div className="text-center space-y-2">
@@ -64,6 +64,7 @@ export default function PaymentsBank() {
               title="SAVINGS A/c"
               balance={`₹${account?.balance || '0.00'}`}
               subtext="in your account"
+              bgColor="hero-glow text-white"
             />
           </div>
         )}
@@ -119,9 +120,9 @@ export default function PaymentsBank() {
             SERVICES
           </h3>
           {isLoading ? (
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {[...Array(4)].map((_, i) => (
-                <Card key={i} className="p-4 h-24 animate-pulse bg-muted" />
+                <Card key={i} className="soft-card h-24 animate-pulse bg-muted" />
               ))}
             </div>
           ) : servicesError ? (
@@ -132,7 +133,7 @@ export default function PaymentsBank() {
               </div>
             </Card>
           ) : (
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 gap-3">
               {services?.slice(0, 4).map((service) => {
                 const iconMap: Record<string, any> = {
                   rupee: IndianRupee,

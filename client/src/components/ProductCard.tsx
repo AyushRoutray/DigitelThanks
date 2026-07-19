@@ -25,7 +25,7 @@ export default function ProductCard({
 
   return (
     <Card
-      className="relative flex flex-col items-center justify-center p-4 min-h-[100px] hover-elevate active-elevate-2 cursor-pointer"
+      className="soft-card relative flex min-h-[120px] flex-col items-center justify-center p-4 text-center"
       onClick={onClick}
       data-testid={`product-${title.toLowerCase().replace(/\s+/g, "-")}`}
     >
@@ -37,10 +37,10 @@ export default function ProductCard({
           {badge}
         </Badge>
       )}
-      <div className="w-12 h-12 rounded-full bg-secondary flex items-center justify-center mb-2">
-        <Icon className="w-6 h-6 text-foreground" />
+      <div className="mb-2 flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-[#f6f2ff] to-[#efe6ff] text-[#5b1fef]">
+        <Icon className="h-6 w-6" />
       </div>
-      <span className="text-xs text-center text-foreground font-medium leading-tight">
+      <span className="text-xs font-semibold leading-tight text-foreground">
         {title}
       </span>
     </Card>

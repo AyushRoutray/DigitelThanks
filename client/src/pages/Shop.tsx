@@ -15,7 +15,7 @@ export default function Shop() {
               <ShoppingBag className="w-8 h-8 text-foreground" />
             </div>
             <h2 className="text-lg font-semibold text-foreground">Shop Products</h2>
-            <p className="text-sm text-muted-foreground">Browse and purchase Airtel products and services</p>
+            <p className="text-sm text-muted-foreground">Browse and purchase DigiTel products and services</p>
           </div>
         </Card>
       </main>
